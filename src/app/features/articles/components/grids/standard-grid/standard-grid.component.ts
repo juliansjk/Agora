@@ -7,30 +7,30 @@ import { Article } from '../../../../../shared/interfaces/article.interface';
     selector: 'app-standard-grid',
     imports: [RouterLink, NgClass],
     template: `
-    <div class="w-full relative h-full grid md:grid-cols-3 xsm:grid-cols-2 grid-cols-1 gap-[1rem] place-items-center justify-center place-content-center">
+    <div class="w-full relative h-full grid md:grid-cols-3 xsm:grid-cols-2 grid-cols-1 gap-[1rem] justify-items-stretch">
 
-      @for (item of articles(); track $index) {
+  @for (item of articles(); track $index) {
+    <a [routerLink]="['/article', urlFormat(item.articleID!, item.heading)]"
+       (mouseenter)="cellHover.set($index.toString())"
+       (mouseleave)="cellHover.set('')"
+       class="w-full aspect-square relative flex flex-col min-w-0 overflow-hidden">
 
-        <a [routerLink]="['/article',urlFormat(item.articleID!, item.heading)]" 
-        (mouseover)="cellHoverCheck($index)" 
-        (mouseout)="cellHoverCheck($index)"
-        class="h-full w-full aspect-square relative flex flex-col">
+      <div class="w-full sm:h-1/2 xsm:h-1/3 h-3/5 overflow-hidden">
+        <img [src]="item.frontImage"
+             [alt]="item.frontImageAlt"
+             class="w-full h-full object-cover transition-transform"
+             [ngClass]="cellHover() == $index.toString() ? 'scale-105' : ''">
+      </div>
 
-        <div class="w-full sm:h-1/2 xsm:h-1/3 h-3/5 object-cover overflow-hidden">
-          <img [src]="item.frontImage" 
-          [alt]="item.frontImageAlt" class="w-full h-full object-cover" 
-          [ngClass]="cellHover() == $index.toString() ? 'scale-105' : ''">
-        </div>
+      <div class="w-full min-w-0 sm:h-1/2 xsm:h-2/3 h-2/5 p-2 z-10"
+           [ngClass]="cellHover() == $index.toString() ? 'bg-brandGrey' : 'bg-white'">
+        <span class="text-[1rem] font-medium break-words">{{ item.heading }}</span>
+      </div>
 
-        <div class="w-full sm:h-1/2 xsm:h-2/3 h-2/5 p-2 z-10"
-        [ngClass]="cellHover() == $index.toString() ? ' bg-brandGrey' : 'bg-white'"> 
+    </a>
+  }
+</div>
 
-          <span class="text-[1rem] font-medium">{{item.heading}}</span>
-
-        </div>
-      </a>
-      }
-    </div>
   `,
     styles: ''
 })
